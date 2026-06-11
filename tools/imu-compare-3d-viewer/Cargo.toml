@@ -1,0 +1,15 @@
+[package]
+name = "imu-compare-3d-viewer"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+smartimu = { path = "../../crates/smartimu", features = ["json", "std-json", "std"] }
+serialport.workspace = true
+
+[[bin]]
+name = "imu-compare-3d-viewer"
+path = "src/main.rs"

@@ -1,0 +1,21 @@
+[package]
+name = "imu-viewer-wgpu"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+bytemuck.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+smartimu = { path = "../../crates/smartimu", features = ["json", "std-json", "std"] }
+pollster.workspace = true
+serialport.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+windows-sys.workspace = true
+
+[[bin]]
+name = "imu-viewer-wgpu"
+path = "src/main.rs"

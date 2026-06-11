@@ -1,0 +1,25 @@
+[package]
+name = "esp32c3-board"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[features]
+default = ["json-transport"]
+json-transport = []
+binary-transport = []
+
+[dependencies]
+embassy-executor.workspace = true
+embassy-time.workspace = true
+esp-bootloader-esp-idf = { workspace = true, features = ["esp32c3"] }
+esp-alloc = "0.9.0"
+esp-hal = { workspace = true, features = ["esp32c3"] }
+esp-println = { workspace = true, features = ["defmt-espflash", "uart", "esp32c3"] }
+esp-rtos = { workspace = true, features = ["esp32c3"] }
+smartimu = { path = "../../crates/smartimu", default-features = false, features = ["json", "esp"] }
+
+[[bin]]
+name = "esp32c3-board"
+path = "src/main.rs"
+test = false
